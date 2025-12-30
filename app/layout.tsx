@@ -1,12 +1,15 @@
-import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
-import './globals.css';
+import type { Metadata } from "next";
+import { Inter } from "next/font/google";
+import "./globals.css";
 
-const inter = Inter({ subsets: ['latin'] });
+const inter = Inter({
+  subsets: ["latin"],
+  display: "swap",
+});
 
 export const metadata: Metadata = {
-  title: 'MicroCMSブログ',
-  description: 'JAMstackアーキテクチャを採用したMicroCMSブログ',
+  title: "MicroCMSブログ",
+  description: "JAMstackアーキテクチャを採用したMicroCMSブログ",
 };
 
 export default function RootLayout({
@@ -15,9 +18,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ja">
-      <body className={inter.className}>{children}</body>
+    <html lang="ja" className={inter.className}>
+      <body>{children}</body>
     </html>
   );
 }
-

@@ -141,6 +141,7 @@ mise install
 ```bash
 # パッケージのインストール
 npm install
+npx playwright install 
 ```
 
 ### 5. 環境変数の設定
