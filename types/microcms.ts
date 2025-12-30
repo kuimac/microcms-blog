@@ -40,4 +40,3 @@ export type MicroCMSListResponse<T> = {
 };
 
 export type MicroCMSGetResponse<T> = T;
-

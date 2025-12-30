@@ -27,26 +27,33 @@
 ## 🛠️ 技術スタック
 
 ### フロントエンド
+
 - **Next.js 15+** (App Router)
 - **TypeScript**
 - **Tailwind CSS** (スタイリング)
 - **React Server Components** (パフォーマンス最適化)
 
 ### CMS
+
 - **MicroCMS** (ヘッドレスCMS)
 
 ### テスト
+
 - **Jest** (ユニットテスト、統合テスト)
 - **React Testing Library** (コンポーネントテスト)
 - **Playwright** (E2Eテスト)
 
 ### 開発ツール
+
 - **ESLint** (リンター)
 - **Prettier** (コードフォーマッター)
+- **Husky** (Gitフック管理)
+- **lint-staged** (ステージングされたファイルのみチェック)
 - **mise** (環境管理)
 - **GitHub Actions** (CI/CD)
 
 ### 開発環境
+
 - **MacBook Air**
 - **Cursor** (AI駆動開発)
 - **GitHub** (バージョン管理)
@@ -141,7 +148,7 @@ mise install
 ```bash
 # パッケージのインストール
 npm install
-npx playwright install 
+npx playwright install
 ```
 
 ### 5. 環境変数の設定
@@ -254,6 +261,44 @@ npm run test:coverage
 npm run test:e2e
 ```
 
+## 🔧 Gitフック（Husky）
+
+このプロジェクトでは、**Husky**を使用してGitフックを管理しています。コミットやプッシュの前に自動的にコード品質チェックが実行されます。
+
+### Pre-commitフック
+
+コミット前に以下のチェックが自動実行されます：
+
+1. **Lintチェック**: ESLintによるコード品質チェック
+2. **フォーマットチェック**: Prettierによるコードフォーマット確認
+3. **型チェック**: TypeScriptの型エラー検出
+4. **Jestテスト**: ユニットテストの実行
+5. **Playwright E2Eテスト**: E2Eテストの実行
+
+すべてのチェックが成功した場合のみコミットが完了します。
+
+### Pre-pushフック
+
+プッシュ前に以下のチェックが自動実行されます：
+
+1. **ビルドチェック**: 本番ビルドが成功することを確認
+
+ビルドが成功した場合のみプッシュが完了します。
+
+### フックのスキップ（緊急時のみ）
+
+緊急時など、フックをスキップする必要がある場合は以下の環境変数を設定してください：
+
+```bash
+# pre-commitフックをスキップ
+HUSKY=0 git commit -m "your message"
+
+# pre-pushフックをスキップ
+HUSKY=0 git push
+```
+
+**注意**: フックをスキップするのは緊急時のみにしてください。通常はすべてのチェックを通過させることが重要です。
+
 ## 📊 CI/CD パイプライン
 
 GitHub Actionsにより、以下の処理が自動実行されます：
@@ -274,6 +319,7 @@ CI/CDを正常に動作させるため、GitHubリポジトリのSettings > Secr
 - `MICROCMS_SERVICE_DOMAIN`: MicroCMSのサービスドメイン
 
 設定方法：
+
 1. GitHubリポジトリのページにアクセス
 2. Settings > Secrets and variables > Actions を開く
 3. "New repository secret" をクリック
@@ -326,4 +372,3 @@ MIT License
 ---
 
 **Happy Coding! 🚀**
-

@@ -1,6 +1,7 @@
 import { getBlogList, getBlogBySlug } from '@/lib/microcms';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
+import Image from 'next/image';
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -17,7 +18,7 @@ export async function generateStaticParams() {
 // メタデータを生成
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  
+
   try {
     const blog = await getBlogBySlug(slug);
     return {
@@ -33,11 +34,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function BlogDetailPage({ params }: Props) {
   const { slug } = await params;
-  
+
   let blog;
   try {
     blog = await getBlogBySlug(slug);
-  } catch (error) {
+  } catch {
     notFound();
   }
 
@@ -60,17 +61,13 @@ export default async function BlogDetailPage({ params }: Props) {
           )}
         </div>
       </header>
-      
+
       {blog.thumbnail && (
         <div className="mb-8">
-          <img
-            src={blog.thumbnail.url}
-            alt={blog.title}
-            className="w-full h-auto rounded-lg"
-          />
+          <Image src={blog.thumbnail.url} alt={blog.title} className="w-full h-auto rounded-lg" />
         </div>
       )}
-      
+
       <div
         className="prose prose-lg max-w-none"
         dangerouslySetInnerHTML={{ __html: blog.content }}
@@ -78,4 +75,3 @@ export default async function BlogDetailPage({ params }: Props) {
     </article>
   );
 }
-

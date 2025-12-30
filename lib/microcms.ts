@@ -21,21 +21,22 @@ if (!MICROCMS_SERVICE_DOMAIN) {
   throw new Error('MICROCMS_SERVICE_DOMAIN is not defined');
 }
 
-const API_BASE_URL = `https://${MICROCMS_SERVICE_DOMAIN}.microcms.io/api/v1`;
+// チェック後は string 型として扱える
+const API_KEY: string = MICROCMS_API_KEY;
+const SERVICE_DOMAIN: string = MICROCMS_SERVICE_DOMAIN;
+
+const API_BASE_URL = `https://${SERVICE_DOMAIN}.microcms.io/api/v1`;
 
 /**
  * MicroCMS APIへのリクエストを送信
  */
-async function fetchMicroCMS<T>(
-  endpoint: string,
-  options?: RequestInit
-): Promise<T> {
+async function fetchMicroCMS<T>(endpoint: string, options?: RequestInit): Promise<T> {
   const url = `${API_BASE_URL}${endpoint}`;
-  
+
   const response = await fetch(url, {
     ...options,
     headers: {
-      'X-MICROCMS-API-KEY': MICROCMS_API_KEY,
+      'X-MICROCMS-API-KEY': API_KEY,
       'Content-Type': 'application/json',
       ...options?.headers,
     },
@@ -58,7 +59,7 @@ export async function getBlogList(params?: {
   orders?: string;
 }): Promise<MicroCMSListResponse<MicroCMSBlog>> {
   const queryParams = new URLSearchParams();
-  
+
   if (params?.limit) {
     queryParams.append('limit', params.limit.toString());
   }
@@ -84,7 +85,7 @@ export async function getBlogList(params?: {
 export async function getBlogBySlug(slug: string): Promise<MicroCMSGetResponse<MicroCMSBlog>> {
   const endpoint = `/blog?filters=slug[equals]${slug}`;
   const response = await fetchMicroCMS<MicroCMSListResponse<MicroCMSBlog>>(endpoint);
-  
+
   if (response.contents.length === 0) {
     throw new Error(`Blog post with slug "${slug}" not found`);
   }
@@ -111,14 +112,15 @@ export async function getCategoryList(): Promise<MicroCMSListResponse<MicroCMSCa
 /**
  * カテゴリを取得（スラッグで検索）
  */
-export async function getCategoryBySlug(slug: string): Promise<MicroCMSGetResponse<MicroCMSCategory>> {
+export async function getCategoryBySlug(
+  slug: string
+): Promise<MicroCMSGetResponse<MicroCMSCategory>> {
   const endpoint = `/category?filters=slug[equals]${slug}`;
   const response = await fetchMicroCMS<MicroCMSListResponse<MicroCMSCategory>>(endpoint);
-  
+
   if (response.contents.length === 0) {
     throw new Error(`Category with slug "${slug}" not found`);
   }
 
   return response.contents[0];
 }
-

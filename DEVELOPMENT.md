@@ -233,7 +233,7 @@ describe('BlogCard', () => {
       title: 'テスト記事',
       publishedAt: '2024-01-01',
     };
-    
+
     render(<BlogCard blog={blog} />);
     expect(screen.getByText('テスト記事')).toBeInTheDocument();
   });
@@ -417,4 +417,3 @@ npm run test:coverage
 ---
 
 **開発を楽しみましょう！🚀**
-

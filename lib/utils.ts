@@ -18,7 +18,7 @@ export function cn(...inputs: ClassValue[]) {
  */
 export function formatDate(date: string | Date, format: 'long' | 'short' = 'long'): string {
   const d = typeof date === 'string' ? new Date(date) : date;
-  
+
   if (format === 'long') {
     return d.toLocaleDateString('ja-JP', {
       year: 'numeric',
@@ -26,7 +26,7 @@ export function formatDate(date: string | Date, format: 'long' | 'short' = 'long
       day: 'numeric',
     });
   }
-  
+
   return d.toLocaleDateString('ja-JP', {
     year: 'numeric',
     month: 'numeric',
@@ -42,7 +42,7 @@ export function getRelativeTime(date: string | Date): string {
   const now = new Date();
   const diff = now.getTime() - d.getTime();
   const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-  
+
   if (days === 0) {
     return '今日';
   } else if (days === 1) {
@@ -60,4 +60,3 @@ export function getRelativeTime(date: string | Date): string {
     return `${years}年前`;
   }
 }
-

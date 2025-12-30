@@ -1,0 +1,12 @@
+# GitフックではPATHが制限されているため、必要なパスを追加
+export PATH="$HOME/.nodebrew/current/bin:/opt/homebrew/bin:$PATH"
+
+# mise環境を有効化（パスを直接指定）
+if [ -f /opt/homebrew/bin/mise ]; then
+  eval "$(/opt/homebrew/bin/mise activate zsh)" 2>/dev/null || eval "$(/opt/homebrew/bin/mise activate bash)" 2>/dev/null || true
+fi
+
+echo "🏗️  Running build check..."
+npm run build || exit 1
+
+echo "✅ Build check passed!"

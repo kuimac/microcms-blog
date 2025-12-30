@@ -1,5 +1,6 @@
 import { getBlogList } from '@/lib/microcms';
 import Link from 'next/link';
+import Image from 'next/image';
 
 export default async function BlogListPage() {
   // サーバーサイドでMicroCMSからデータを取得
@@ -19,16 +20,14 @@ export default async function BlogListPage() {
             className="block p-6 border rounded-lg hover:shadow-lg transition-shadow"
           >
             {blog.thumbnail && (
-              <img
+              <Image
                 src={blog.thumbnail.url}
                 alt={blog.title}
                 className="w-full h-48 object-cover rounded mb-4"
               />
             )}
             <h2 className="text-xl font-bold mb-2">{blog.title}</h2>
-            {blog.description && (
-              <p className="text-gray-600 mb-4">{blog.description}</p>
-            )}
+            {blog.description && <p className="text-gray-600 mb-4">{blog.description}</p>}
             <p className="text-sm text-gray-500">
               {new Date(blog.publishedAt).toLocaleDateString('ja-JP')}
             </p>
@@ -43,4 +42,3 @@ export default async function BlogListPage() {
     </div>
   );
 }
-

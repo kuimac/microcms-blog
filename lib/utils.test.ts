@@ -45,4 +45,3 @@ describe('getRelativeTime', () => {
     expect(result).toBe('3日前');
   });
 });
-
