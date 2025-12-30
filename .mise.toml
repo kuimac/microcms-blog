@@ -1,0 +1,32 @@
+[tools]
+# Node.js 24系の最新バージョンを使用
+node = "24.0.0"
+# npm のバージョン管理
+npm = "latest"
+
+[tasks]
+# 開発サーバーの起動
+dev = "next dev"
+
+# ビルド
+build = "next build"
+
+# 本番サーバーの起動
+start = "next start"
+
+# リント
+lint = "next lint"
+
+# 型チェック
+type-check = "tsc --noEmit"
+
+# テスト
+test = "jest"
+test:watch = "jest --watch"
+test:coverage = "jest --coverage"
+test:e2e = "playwright test"
+
+# フォーマット
+format = "prettier --write ."
+format:check = "prettier --check ."
+
