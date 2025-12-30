@@ -9,10 +9,17 @@ type Props = {
 
 // 静的生成のためのパスを生成
 export async function generateStaticParams() {
-  const { contents } = await getBlogList({ limit: 100 });
-  return contents.map((blog) => ({
-    slug: blog.slug,
-  }));
+  try {
+    const { contents } = await getBlogList({ limit: 100 });
+    return contents.map((blog) => ({
+      slug: blog.slug,
+    }));
+  } catch (error) {
+    // MicroCMSにデータが存在しない、またはAPIエラーの場合
+    // 空の配列を返してビルドを続行
+    console.warn('Failed to fetch blog list for generateStaticParams:', error);
+    return [];
+  }
 }
 
 // メタデータを生成

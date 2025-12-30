@@ -12,6 +12,8 @@ import type {
 
 const MICROCMS_API_KEY = process.env.MICROCMS_API_KEY;
 const MICROCMS_SERVICE_DOMAIN = process.env.MICROCMS_SERVICE_DOMAIN;
+const isProduction = process.env.NODE_ENV === 'production';
+const isBuildPhaseProduction = process.env.NEXT_PHASE === 'phase-production-build';
 
 if (!MICROCMS_API_KEY) {
   throw new Error('MICROCMS_API_KEY is not defined');
@@ -43,7 +45,24 @@ async function fetchMicroCMS<T>(endpoint: string, options?: RequestInit): Promis
   });
 
   if (!response.ok) {
-    throw new Error(`MicroCMS API error: ${response.status} ${response.statusText}`);
+    // 本番ビルド時は厳格にチェック
+    if (isBuildPhaseProduction && isProduction) {
+      throw new Error(
+        `MicroCMS API error during production build: ${response.status} ${response.statusText} - ${url}`
+      );
+    }
+
+    // 開発環境や404の場合は空レスポンスを返す
+    if (response.status === 404) {
+      console.warn(`MicroCMS API 404: ${url} - データが見つかりません`);
+      return { contents: [], totalCount: 0, offset: 0, limit: 0 } as T;
+    }
+
+    // その他のエラー
+    const errorText = await response.text().catch(() => '');
+    throw new Error(
+      `MicroCMS API error: ${response.status} ${response.statusText}${errorText ? ` - ${errorText}` : ''} - URL: ${url}`
+    );
   }
 
   return response.json();
@@ -74,7 +93,7 @@ export async function getBlogList(params?: {
   }
 
   const queryString = queryParams.toString();
-  const endpoint = `/blog${queryString ? `?${queryString}` : ''}`;
+  const endpoint = `/blogs${queryString ? `?${queryString}` : ''}`;
 
   return fetchMicroCMS<MicroCMSListResponse<MicroCMSBlog>>(endpoint);
 }
@@ -83,7 +102,7 @@ export async function getBlogList(params?: {
  * ブログ記事を取得（スラッグで検索）
  */
 export async function getBlogBySlug(slug: string): Promise<MicroCMSGetResponse<MicroCMSBlog>> {
-  const endpoint = `/blog?filters=slug[equals]${slug}`;
+  const endpoint = `/blogs?filters=slug[equals]${slug}`;
   const response = await fetchMicroCMS<MicroCMSListResponse<MicroCMSBlog>>(endpoint);
 
   if (response.contents.length === 0) {
@@ -97,7 +116,7 @@ export async function getBlogBySlug(slug: string): Promise<MicroCMSGetResponse<M
  * ブログ記事を取得（IDで検索）
  */
 export async function getBlogById(id: string): Promise<MicroCMSGetResponse<MicroCMSBlog>> {
-  const endpoint = `/blog/${id}`;
+  const endpoint = `/blogs/${id}`;
   return fetchMicroCMS<MicroCMSGetResponse<MicroCMSBlog>>(endpoint);
 }
 
@@ -105,7 +124,7 @@ export async function getBlogById(id: string): Promise<MicroCMSGetResponse<Micro
  * カテゴリ一覧を取得
  */
 export async function getCategoryList(): Promise<MicroCMSListResponse<MicroCMSCategory>> {
-  const endpoint = '/category';
+  const endpoint = '/categories';
   return fetchMicroCMS<MicroCMSListResponse<MicroCMSCategory>>(endpoint);
 }
 
@@ -115,7 +134,7 @@ export async function getCategoryList(): Promise<MicroCMSListResponse<MicroCMSCa
 export async function getCategoryBySlug(
   slug: string
 ): Promise<MicroCMSGetResponse<MicroCMSCategory>> {
-  const endpoint = `/category?filters=slug[equals]${slug}`;
+  const endpoint = `/categories?filters=slug[equals]${slug}`;
   const response = await fetchMicroCMS<MicroCMSListResponse<MicroCMSCategory>>(endpoint);
 
   if (response.contents.length === 0) {

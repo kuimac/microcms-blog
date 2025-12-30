@@ -222,7 +222,7 @@ Reactコンポーネントの動作をテストします。
 **例: ブログカードコンポーネントのテスト**
 
 ```typescript
-// components/blog/BlogCard.test.tsx
+// components/blogs/BlogCard.test.tsx
 import { render, screen } from '@testing-library/react';
 import { BlogCard } from './BlogCard';
 
@@ -234,7 +234,7 @@ describe('BlogCard', () => {
       publishedAt: '2024-01-01',
     };
 
-    render(<BlogCard blog={blog} />);
+    render(<BlogCard blog={blogs} />);
     expect(screen.getByText('テスト記事')).toBeInTheDocument();
   });
 });
@@ -255,7 +255,7 @@ describe('BlogCard', () => {
 import { test, expect } from '@playwright/test';
 
 test('ブログ一覧ページが正しく表示される', async ({ page }) => {
-  await page.goto('/blog');
+  await page.goto('/blogs');
   await expect(page.locator('h1')).toContainText('ブログ');
   await expect(page.locator('[data-testid="blog-card"]')).toHaveCount(10);
 });
