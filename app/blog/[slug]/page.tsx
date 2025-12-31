@@ -11,9 +11,11 @@ type Props = {
 export async function generateStaticParams() {
   try {
     const { contents } = await getBlogList({ limit: 100 });
-    return contents.map((blog) => ({
-      slug: blog.slug,
-    }));
+    return contents
+      .filter((blog) => blog.slug && typeof blog.slug === 'string')
+      .map((blog) => ({
+        slug: blog.slug,
+      }));
   } catch (error) {
     // MicroCMSにデータが存在しない、またはAPIエラーの場合
     // 空の配列を返してビルドを続行
